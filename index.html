@@ -360,14 +360,15 @@ function quizHtml(){const q=quiz;if(q.end){const big=q.ids.length>1,good=q.score
  <div class="qtext">${x.q}</div>${x.ch?`<div class="row">${x.ch.map(c=>`<button data-c="${c}" ${q.ans?"disabled":""}>${c}</button>`).join("")}</div>`:
  `<form class="row" data-form="1"><input class="ans" autocomplete="off" inputmode="${x.time?"text":"numeric"}" aria-label="Your answer" ${q.ans?"disabled":""}><button class="go" type="submit">Check</button></form>`}
  <div class="fb ${q.fb?q.fb[0]:""}">${q.fb?q.fb[1]:""}</div>${q.ans?`<div class="row"><button class="go" data-qact="next">Next →</button></div>`:""}</div>`}
-function where(){return $("v-big").classList.contains("on")?$("v-big"):$("v-ch")}
+function where(){return quiz&&quiz.ids.length>1?$("v-big"):$("v-ch")}
+document.addEventListener("submit",e=>{const f=e.target.closest("[data-form]");if(!f)return;e.preventDefault();check(f.querySelector("input").value)});
 function redrawQuiz(){const box=where().querySelector(".qbox");if(!box)return;const tmp=document.createElement("div");tmp.innerHTML=quizHtml();box.replaceWith(tmp.firstElementChild);afterQuiz()}
 function afterQuiz(){const box=where().querySelector(".qbox");if(!box)return;const f=box.querySelector("form");
- if(f){f.addEventListener("submit",e=>{e.preventDefault();check(f.querySelector("input").value)});if(!quiz.ans)f.querySelector("input").focus({preventScroll:true})}
+ if(f){if(!quiz.ans)f.querySelector("input").focus({preventScroll:true})}
  const nx=box.querySelector('[data-qact="next"]');nx&&nx.focus({preventScroll:true})}
 function norm(v){return String(v).toLowerCase().replace(/[¢c$\s]/g,"").replace(/^0+(?=\d)/,"")}
 function check(v){const q=quiz;if(q.ans||String(v).trim()==="")return;const x=q.qs[q.i];q.ans=true;const ok=norm(v)===norm(x.a);
- q.anim=ok?"jump":"shake";q.mood=ok?"happy":"oops";q.say=ok?pick(CHEER):"Oops! Let's look at the answer.";if(ok){q.score++;award(10);confetti(18)}q.fb=ok?["ok","Yes! +10 ★"]:["no","Not quite. The answer is "+x.a+(x.money?"¢":"")];redrawQuiz()}
+ q.anim=ok?"jump":"shake";q.mood=ok?"happy":"oops";q.say=ok?pick(CHEER):"Oops! Let's look at the answer.";if(ok){q.score++;award(10);confetti(18)}q.fb=ok?["ok","✓ Correct! +10 points"]:["no","✗ Not quite. The answer is "+x.a+(x.money?"¢":"")+". +0 points"];redrawQuiz()}
 function quizClick(b){const d=b.dataset;if(d.c!==undefined)return check(d.c);
  if(d.qact==="next"){const q=quiz;q.fb=null;q.ans=false;q.anim=q.say=q.mood="";if(q.i<q.n-1)q.i++;else{q.end=true;
    if(q.ids.length>1)st.big=Math.max(st.big,q.score);else st.best[ch]=Math.max(st.best[ch]||0,q.score);save();if(q.score>=Math.ceil(q.n*.8))confetti(60)}
