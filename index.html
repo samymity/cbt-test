@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Math Test Plan</title>
+<meta name="claude:search" content="A warm, sunny yellow, orange, green and red grade 2 math study app with six chapters: addition and subtraction within 20 and 100, word problems, equal groups, money and time. In each chapter a child learns with simple examples, checks understanding with practice questions, then takes a quiz, earning points, levels and trophies, with picture models (ten frames, tens and ones blocks, bar diagrams, dot arrays, coins, clocks) and play toys like a coin shop and a movable clock. Sunny the sun mascot cheers, with confetti and level-up pop-ups. Ends with a mixed Big Test like a computer-based test. Kid-friendly learning game and study planner.">
+<meta name="theme-color" content="#ffb347">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE playful learning app for a 7-year-old, test tomorrow: cheerful, clear, quick
+   IDEA a sticker-book of six chapters; each chapter is a coloured world with three steps: learn, understand, practice
+   PICTURE the home grid of six big rainbow chapter tiles with step dots and trophies; points pill always on top
+   COLOUR white ground, one bright colour per chapter (orange, blue, purple, teal, pink, yellow), red for the Big Test
+   TYPE Baloo 2 display + Nunito text
+   LAYOUT app bar, one screen at a time, bottom tabs; tiles 3 across on laptop, 2 on phone */
+:root{color-scheme:light dark;--bg:light-dark(#fffaf0,#24170c);--ink:light-dark(#3a2410,#fff4e0);--soft:light-dark(#7a5a3a,#e0c9a8);--card:light-dark(#fff1d0,#362312);--line:light-dark(#f3dbab,#4d331c);--acc:#e63946;--sky:light-dark(linear-gradient(180deg,#fff6c9 0%,#ffe3b3 60%,#ffd6a5 100%),linear-gradient(180deg,#3a220f,#24170c));
+--c1:#ff7b00;--c2:#2eaa4a;--c3:#e63946;--c4:#f29e00;--c5:#ff5e3a;--c6:#5fa818;--c7:#e8332a}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;display:grid;grid-template-rows:auto minmax(0,1fr) auto;background:var(--bg);color:var(--ink);font:17px/1.5 Nunito,system-ui,sans-serif;overflow:hidden}
+h1,h2,h3{font-family:"Baloo 2",Nunito,sans-serif;line-height:1.05;margin:0}
+h2{font-size:clamp(28px,4vw,40px)}
+h3{font-size:23px}
+button,input{font:inherit;color:var(--ink)}
+button{min-height:46px;padding:8px 18px;border-radius:14px;border:2px solid var(--ink);background:var(--bg);font-weight:800;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.go{background:var(--k,var(--ink));border-color:var(--k,var(--ink));color:#fff}
+.bar{background:linear-gradient(90deg,#ffd23f,#ffa62b 55%,#ff7b54);color:#3a2410;display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px max(4vw,16px);padding-top:max(10px,env(safe-area-inset-top));border-bottom:4px solid transparent;border-image:linear-gradient(90deg,var(--c2),var(--c6),var(--c4),var(--c1),var(--c3)) 1}
+.bar h1{font-size:clamp(22px,4vw,28px)}
+.pts{display:flex;align-items:center;gap:8px;font-weight:800;white-space:nowrap}
+.pill{background:linear-gradient(90deg,var(--c3),var(--c1));box-shadow:0 3px 0 #0002;color:#fff;border-radius:999px;padding:4px 14px;font-size:18px;position:relative}
+.lvl{font-size:15px;color:#3a2410}
+.pop{position:absolute;right:0;top:-6px;color:var(--c4);font-weight:800;font-size:20px;animation:up 1s forwards;pointer-events:none}
+@keyframes up{to{transform:translateY(-26px);opacity:0}}
+main{overflow-y:auto;overscroll-behavior:contain;background:var(--sky)}
+.view{display:none;padding:clamp(18px,3vw,40px) max(4vw,16px) 40px;max-width:1240px;margin:0 auto}
+.view.on{display:block}
+.plan{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:10px;margin:14px 0 22px}
+.plan div{border-radius:16px;padding:10px 14px;background:var(--card);font-size:15px}
+.plan b{display:block;font-size:17px}
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:760px){.tiles{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}}
+.tile{position:relative;overflow:hidden;text-align:left;border:0;border-radius:26px;padding:16px;min-height:170px;background:linear-gradient(135deg,var(--k),var(--k2));text-shadow:0 2px 0 #0002;color:#fff;display:flex;flex-direction:column;gap:6px;box-shadow:0 6px 0 color-mix(in srgb,var(--k) 70%,#000);transition:transform .15s}
+.tile:hover{transform:translateY(-3px)}
+.tile .num{font-family:"Baloo 2",sans-serif;font-size:52px;line-height:.9}
+.tile .nm{font-family:"Baloo 2",sans-serif;font-size:clamp(19px,2.4vw,24px);line-height:1.1}
+.tile .dots{display:flex;gap:6px;margin-top:auto;font-size:13px;flex-wrap:wrap}
+.tile .dots span{background:#ffffff38;border-radius:999px;padding:2px 9px}
+.tile .dots span.y{background:#fff;color:var(--k)}
+.tile .tro{position:absolute;right:14px;top:12px;font-size:30px}
+.tile.big{grid-column:1/-1;min-height:110px;flex-direction:row;align-items:center;gap:16px;flex-wrap:wrap}
+.chead{background:linear-gradient(120deg,var(--k),var(--k2,var(--k)));text-shadow:0 2px 0 #0002;color:#fff;border-radius:24px;padding:18px 20px;display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.chead span{font-weight:800;opacity:.9}
+.back{background:#ffffff33;border-color:#fff;color:#fff}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:16px 0}
+.steps button{border-color:var(--k);color:var(--ink);padding:8px 6px;display:flex;flex-direction:column;align-items:center;line-height:1.15}
+.steps button small{font-weight:700;color:var(--soft)}
+.steps button[aria-current]{background:var(--k);color:#fff}
+.steps button[aria-current] small{color:#fff}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.lc{background:var(--card);border-radius:20px;padding:16px 18px;border-top:6px solid var(--k)}
+.lc p{margin:6px 0}
+.ex{background:var(--bg);border-radius:14px;padding:10px 14px;font-size:20px;font-weight:800;margin-top:8px}
+.ex svg{display:block;width:150px;height:150px;margin:4px auto}
+.coins{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.coin{display:inline-grid;place-items:center;border-radius:50%;font-size:13px;font-weight:800;border:2px solid #0003;color:#1b2233}
+.next{margin-top:18px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.uq{background:var(--card);border-radius:18px;padding:14px 16px;margin-bottom:12px;border-left:6px solid var(--k)}
+.uq .q{font-size:20px;font-weight:800}
+.uq .a{margin-top:8px;font-weight:800;color:var(--k);font-size:19px}
+.uq .row{margin-top:10px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.ok{color:#119a5b;font-weight:800}
+.qbox{background:var(--card);border:3px solid var(--k);border-radius:24px;padding:20px;display:flex;flex-direction:column;gap:14px;max-width:760px}
+.qtop{display:flex;justify-content:space-between;font-weight:800;color:var(--soft);font-size:15px}
+.qtext{font-size:24px;font-weight:800;line-height:1.35}
+.qtext svg{display:block;margin:6px auto 0;width:170px;height:170px}
+input.ans{min-height:52px;width:9em;padding:6px 12px;border:3px solid var(--ink);border-radius:12px;background:var(--bg);font-size:22px;font-weight:800}
+.fb{font-weight:800;min-height:1.5em;font-size:19px}
+.fb.ok{color:#119a5b}.fb.no{color:var(--acc)}
+.done{text-align:center;padding:10px}
+.done .big{font-family:"Baloo 2",sans-serif;font-size:56px;color:var(--k);line-height:1}
+.tips{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px;margin-top:14px}
+.tips div{border-radius:18px;padding:14px 16px;color:#fff;background:var(--k)}
+.tips p{margin:4px 0 0}
+.note{font-size:14px;color:var(--soft)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{border:0;border-radius:0;display:flex;flex-direction:column;align-items:center;gap:2px;padding:6px 4px 8px;min-height:62px;font-size:14px;background:none;color:var(--soft)}
+.tabs svg{width:46px;height:30px;padding:3px 11px;border-radius:999px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.tabs button[aria-current]{color:var(--ink)}
+.tabs button[aria-current] svg{background:linear-gradient(90deg,#ffcf33,#ff9a1f);color:#3a2410}
+.hero{position:relative;border-radius:28px;overflow:hidden;min-height:190px;padding:22px 24px;margin-bottom:16px;background:linear-gradient(180deg,#ffe066,#ffb347 70%,#ff8c42);color:#3a2410;display:flex;align-items:flex-start}
+.hero h2{position:relative;z-index:1;max-width:14ch;font-size:clamp(30px,4.6vw,46px)}
+.hero p{position:relative;z-index:1;margin:6px 0 0;font-weight:700;max-width:30ch}
+.hero .hills{position:absolute;left:0;bottom:0;width:100%;height:45%}
+.hero .sun{position:absolute;right:4%;top:8px;width:170px;height:170px}
+.hero>div{position:relative;z-index:1;max-width:62%}
+.tile .art{position:absolute;right:6px;top:10px;width:34%;max-width:120px;opacity:.5}
+.tile .num,.tile .nm,.tile .dots{position:relative;z-index:1}
+.pic{display:block;width:100%;max-width:330px;height:auto;margin:8px auto 0}
+.play{background:var(--bg);border:3px dashed var(--k);border-radius:22px;padding:16px 18px;margin-bottom:16px}
+.play h3{color:var(--k)}
+.play .ctrls{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:10px 0}
+.play .ctrls button{min-width:52px;border-color:var(--k)}
+.play .big{font-family:"Baloo 2",sans-serif;font-size:34px;color:var(--k);line-height:1.1}
+.play input[type=range]{width:min(100%,320px);accent-color:var(--k);height:30px}
+.shopc{border-radius:50%;padding:0;display:grid;place-items:center;border:2px solid #0003;color:#1b2233}
+.conf{position:fixed;top:-12px;width:10px;height:14px;border-radius:3px;z-index:20;pointer-events:none;animation:fall 1.4s ease-in forwards}
+@keyframes fall{to{transform:translate(var(--dx),105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.conf{display:none}}
+.hero .sun{animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(6deg)}}
+.tile{animation:pop .5s cubic-bezier(.3,1.6,.5,1) backwards;animation-delay:var(--d,0s)}
+@keyframes pop{from{transform:scale(.5);opacity:0}}
+.tile:active{transform:scale(.96)}
+.buddy{display:flex;align-items:center;gap:10px}
+.mascot{display:inline-block;width:72px;height:72px;flex:none}
+.mascot svg{display:block;width:100%;height:100%;overflow:visible}
+.mascot.jump{animation:jump .7s}
+@keyframes jump{30%{transform:translateY(-24px) scale(1.12) rotate(-8deg)}60%{transform:translateY(0) scale(.94)}}
+.mascot.shake{animation:shake .5s}
+@keyframes shake{20%,60%{transform:rotate(-12deg)}40%,80%{transform:rotate(12deg)}}
+.bubble{position:relative;background:#fff;color:#3a2410;border-radius:16px;padding:8px 14px;font-weight:800;box-shadow:0 3px 0 #0001;animation:pop .4s backwards}
+.bubble::before{content:"";position:absolute;left:-8px;top:50%;margin-top:-8px;border:8px solid transparent;border-right-color:#fff;border-left:0}
+.pill.bump{animation:bump .45s}
+@keyframes bump{40%{transform:scale(1.3)}}
+.lvup{position:fixed;inset:0;z-index:30;display:grid;place-items:center;background:#3a241066;animation:fade 2.6s forwards}
+.lvup div{background:linear-gradient(160deg,#ffe066,#ff9a1f);color:#3a2410;border-radius:30px;padding:24px 34px;text-align:center;animation:zoom .6s cubic-bezier(.3,1.6,.5,1)}
+.lvup svg{width:120px;height:120px;animation:jump 1s .3s 2}
+.lvup b{display:block;font-family:"Baloo 2",sans-serif;font-size:40px;line-height:1}
+@keyframes zoom{from{transform:scale(.3)}}
+@keyframes fade{85%{opacity:1}to{opacity:0;visibility:hidden}}
+.go:hover{filter:brightness(1.08)}
+@media(prefers-reduced-motion:reduce){.hero .sun,.tile,.mascot,.bubble,.pill,.lvup,.lvup div,.lvup svg{animation:none!important}.lvup{display:none}}
+@media(max-width:600px){.hero{min-height:190px;padding:18px}.hero .sun{width:104px;height:104px;right:6px;top:6px}.hero>div{max-width:72%}.hero p{max-width:20ch}.tile .art{width:40%}}
+@media(max-width:600px){.qtext{font-size:21px}.lvl{display:none}.tile{min-height:150px;padding:14px}.tile .num{font-size:42px}}
+@media(prefers-reduced-motion:reduce){.tile{transition:none}.pop{animation:none;opacity:0}}
+</style>
+</head>
+<body>
+<header class="bar">
+ <h1>Math Test Plan</h1>
+ <div class="pts"><span class="lvl" id="lvl">Starter</span><span class="pill" id="pill">★ 0</span></div>
+</header>
+<main id="main">
+ <section class="view" id="v-home">
+  <div class="hero"><svg class="hills" viewBox="0 0 600 200" preserveAspectRatio="none" aria-hidden="true"><path d="M0 170 Q150 130 300 160 T600 145 V200 H0Z" fill="#8fd14f"/><path d="M0 188 Q200 160 380 184 T600 176 V200 H0Z" fill="#2eaa4a"/></svg>
+ <svg class="sun" viewBox="-90 -90 180 180" aria-hidden="true"><g fill="#fff3a6"><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(0)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(30)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(60)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(90)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(120)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(150)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(180)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(210)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(240)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(270)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(300)"/><path d="M-9 -58 L0 -84 L9 -58Z" transform="rotate(330)"/></g><circle r="46" fill="#ffe14d" stroke="#ffb000" stroke-width="6"/><circle cx="-15" cy="-6" r="5" fill="#3a2410"/><circle cx="15" cy="-6" r="5" fill="#3a2410"/><path d="M-18 12 Q0 30 18 12" stroke="#3a2410" stroke-width="5" fill="none" stroke-linecap="round"/><circle cx="-28" cy="10" r="7" fill="#ff8c69" opacity=".7"/><circle cx="28" cy="10" r="7" fill="#ff8c69" opacity=".7"/></svg>
+ <div><h2>Six chapters, one big test</h2><p>Learn, understand, practice. Collect stars!</p></div></div>
+  <div class="plan">
+   <div><b>1. Learn</b>Read the easy steps and examples.</div>
+   <div><b>2. Understand</b>Try questions, then check the answer.</div>
+   <div><b>3. Practice</b>Quiz of 5. Get 4 right for a trophy.</div>
+   <div><b>4. Big Test</b>All chapters mixed, like the real test.</div>
+  </div>
+  <div class="tiles" id="tiles"></div>
+  <p class="note">Tonight: about 10 minutes per chapter. Tomorrow morning: one Big Test as a warm-up. Points are saved on this device.</p>
+ </section>
+ <section class="view" id="v-ch"></section>
+ <section class="view" id="v-big" style="--k:var(--c7)"></section>
+ <section class="view" id="v-tips">
+  <h2>Test day tips</h2>
+  <div class="tips">
+   <div style="--k:var(--c1)"><h3>Read it twice</h3><p>Find the question words: in all, left, how many more.</p></div>
+   <div style="--k:var(--c4)"><h3>Use scratch paper</h3><p>Draw a number line, tens and ones, or coins before typing.</p></div>
+   <div style="--k:var(--c3)"><h3>Check before Next</h3><p>Look at the typed answer again. Does it make sense?</p></div>
+   <div style="--k:var(--c5)"><h3>Hard question?</h3><p>Give your best guess and keep going. Come back if you can.</p></div>
+   <div style="--k:var(--c2)"><h3>Tonight</h3><p>Stop early, sleep well. No new things before bed.</p></div>
+   <div style="--k:var(--c6)"><h3>Morning</h3><p>Eat breakfast, do the Big Test once, and take a deep breath.</p></div>
+  </div>
+  <p class="note" style="margin-top:20px">Built from the enVision+ grade 2 lesson lists for Topics 1 to 6 (Texas edition, with the half-dollar coin). Practice questions are written for this app, not copied from the book.</p>
+  <button id="reset">Reset points</button> <span class="note" id="rmsg"></span>
+ </section>
+</main>
+<nav class="tabs" id="tabs" aria-label="Sections">
+ <button data-v="home"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="2"/><rect x="13" y="3" width="8" height="8" rx="2"/><rect x="3" y="13" width="8" height="8" rx="2"/><rect x="13" y="13" width="8" height="8" rx="2"/></svg>Chapters</button>
+ <button data-v="big-test"><svg viewBox="0 0 24 24"><path d="M8 4h8v5a4 4 0 0 1-8 0zM8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4M12 13v4M8 20h8"/></svg>Big Test</button>
+ <button data-v="tips"><svg viewBox="0 0 24 24"><path d="M9 18h6M10 21h4M12 3a6 6 0 0 0-4 10.5c.7.7 1 1.5 1 2.5h6c0-1 .3-1.8 1-2.5A6 6 0 0 0 12 3z"/></svg>Tips</button>
+</nav>
+<script>
+{
+const T=[
+ {id:1,c:"--t1",name:"Add and subtract within 20",
+  skills:["Doubles and near doubles (6+6, 6+7)","Make a 10 to add (8+5 = 8+2+3)","Count on and count back to subtract","Think addition to subtract (14−6: 6+?=14)","Make a 10 to subtract (13−5 = 13−3−2)","Word problems from a table of data"],
+  tip:"Know facts to 20 fast. Two minutes of quick flash facts every day helps every other topic.",
+  p:[["8 + 7 = ?","15 (8 + 2 = 10, then 5 more)"],["6 + 7 = ?","13 (6 + 6 = 12, plus 1)"],["14 − 6 = ?","8 (because 6 + 8 = 14)"],["13 − 5 = ?","8 (13 − 3 = 10, then − 2)"],["7 + ? = 16","9"],["Mia had 12 marbles. She lost 4. How many are left?","8 marbles"]]},
+ {id:2,c:"--t2",name:"Add within 100",
+  skills:["Add tens and ones on a hundred chart (down a row = +10)","Jumps on an open number line","Break apart numbers (34+25 = 30+20 and 4+5)","Compensation (29+33 = 30+32)","Partial sums with tens and ones","Add three or four 2-digit numbers","One- and two-step word problems"],
+  tip:"Say it in tens and ones: 47 + 30 means 4 tens + 3 tens = 7 tens, so 77.",
+  p:[["34 + 25 = ?","59"],["47 + 30 = ?","77"],["38 + 46 = ?","84 (30+40 = 70, 8+6 = 14, 70+14)"],["29 + 33 = ?","62 (30 + 32)"],["15 + 22 + 31 = ?","68"],["There are 23 red and 18 blue cars. 10 more come. How many cars now?","51 cars"]]},
+ {id:3,c:"--t3",name:"Subtract within 100",
+  skills:["Subtract tens and ones on a hundred chart (up a row = −10)","Count back or add up on an open number line","Break apart to subtract (68−25: 68−20−5)","Compensation (81−49: 81−50, then +1)","Partial differences and regrouping a ten","Subtract with place-value blocks","One- and two-step word problems"],
+  tip:"When the ones are too small (53 − 27), trade 1 ten for 10 ones: 4 tens and 13 ones.",
+  p:[["68 − 25 = ?","43"],["72 − 30 = ?","42"],["53 − 27 = ?","26"],["81 − 49 = ?","32 (81 − 50 = 31, plus 1)"],["60 − 34 = ?","26 (add up: 34 → 40 is 6, 40 → 60 is 20)"],["Leo had 45 stickers. He gave away 18. How many does he have now?","27 stickers"]]},
+ {id:4,c:"--t4",name:"Word problems",
+  skills:["Read a story first without numbers: what is happening?","Unknown can be at the start, middle or end","Compare problems: how many more, how many fewer","Two-step problems: do one part, then the next","Write your own story for a number sentence","Draw a bar diagram to see the parts and whole"],
+  tip:"Draw a bar: the whole on top, the parts below. Then you can see whether to add or subtract.",
+  p:[["Some birds sat on a tree. 8 more came. Now there are 15. How many were there at first?","7 birds (15 − 8)"],["Sam has 42 cards. Lily has 15 fewer. How many does Lily have?","27 cards"],["Ana read 36 pages. Ben read 52. How many more pages did Ben read?","16 more pages"],["A bakery had 50 cookies. It sold 18, then baked 12 more. How many now?","44 cookies (50 − 18 = 32, 32 + 12)"],["Jo had 24 beads. She got some more. Now she has 40. How many did she get?","16 beads"],["Tell a story for 30 − 12.","Any story where 12 are taken away from 30. Answer 18."]]},
+ {id:5,c:"--t5",name:"Equal groups",
+  skills:["Even numbers make pairs with none left over","Odd numbers have one left over","An even number is a double: 14 = 7 + 7","Arrays: rows and columns","Repeated addition: 4 rows of 3 = 3+3+3+3","Share into equal groups; repeated subtraction"],
+  tip:"Even numbers end in 0, 2, 4, 6 or 8. Check by drawing pairs.",
+  p:[["Is 17 even or odd?","Odd (8 pairs and 1 left over)"],["Write 14 as a double.","7 + 7"],["4 rows of 3 stars. How many stars?","12 (3 + 3 + 3 + 3)"],["Put 15 apples into 3 equal bags. How many in each bag?","5 apples"],["20 crayons shared by 4 kids equally. How many each?","5 crayons"],["18 − 6 − 6 − 6 = 0. How many groups of 6 are in 18?","3 groups"]]},
+ {id:6,c:"--t6",name:"Money and time",
+  skills:["Know coins: penny 1¢, nickel 5¢, dime 10¢, quarter 25¢, half-dollar 50¢","Count from the biggest coin down","Show the same amount different ways","Write money with ¢ and with $ and a dot: 25¢ = $0.25","Tell time to the nearest 5 minutes by skip counting","Quarter past, half past, quarter to; a.m. and p.m."],
+  tip:"Minute hand: count by 5s from the 12. Hour hand: the number it just passed.",
+  p:[["1 quarter, 2 dimes, 1 nickel, 3 pennies = ?","53¢"],["1 half-dollar, 1 quarter, 1 dime = ?","85¢"],["Show 40¢ two ways.","1 quarter + 1 dime + 1 nickel, or 4 dimes"],["Write $0.75 with a cent sign.","75¢"],["Hour hand between 4 and 5, minute hand on 7. What time?","4:35"],["Quarter to 9 is what time? Breakfast at 7:15: a.m. or p.m.?","8:45. Breakfast is a.m."]]}
+];
+const pad=n=>String(n).padStart(2,"0");
+const r=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[r(0,a.length-1)];
+const names=["Mia","Leo","Ana","Ben","Zoe","Sam","Ivy","Max"];
+const things=["stickers","marbles","shells","cards","beads","apples"];
+const COINS={p:[1,"penny","#c9793b",30],n:[5,"nickel","#b8bcc4",36],d:[10,"dime","#cfd3da",28],q:[25,"quarter","#c4c8cf",42],h:[50,"half-dollar","#d7dbe2",50]};
+function clock(h,m){const ha=((h%12)+m/60)*30,ma=m*6,R=70;let n="";for(let i=1;i<=12;i++){const a=i*30*Math.PI/180;n+=`<text x="${80+56*Math.sin(a)}" y="${86-56*Math.cos(a)}" text-anchor="middle" font-size="15" font-weight="800" fill="currentColor">${i}</text>`}
+ let t="";for(let i=0;i<60;i++){const a=i*6*Math.PI/180,l=i%5?66:62;t+=`<line x1="${80+l*Math.sin(a)}" y1="${80-l*Math.cos(a)}" x2="${80+R*Math.sin(a)}" y2="${80-R*Math.cos(a)}" stroke="currentColor" stroke-width="${i%5?1:2}"/>`}
+ return `<svg viewBox="0 0 160 160" role="img" aria-label="clock"><circle cx="80" cy="80" r="${R+4}" fill="var(--bg)" stroke="currentColor" stroke-width="4"/>${t}${n}
+ <line x1="80" y1="80" x2="${80+34*Math.sin(ha*Math.PI/180)}" y2="${80-34*Math.cos(ha*Math.PI/180)}" stroke="var(--acc)" stroke-width="6" stroke-linecap="round"/>
+ <line x1="80" y1="80" x2="${80+54*Math.sin(ma*Math.PI/180)}" y2="${80-54*Math.cos(ma*Math.PI/180)}" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><circle cx="80" cy="80" r="5" fill="currentColor"/></svg>`}
+const G={
+ 1:()=>{const k=r(0,3);if(k===0){const a=r(3,9),b=r(3,9);return{q:`${a} + ${b} = ?${tenFrame(a,b)}`,a:a+b}}if(k===1){const b=r(3,9),c=r(3,9);return{q:`${b+c} − ${b} = ?`,a:c}}if(k===2){const a=r(4,9),b=r(3,9);return{q:`${a} + ? = ${a+b}`,a:b}}const n=pick(names),t=pick(things),a=r(11,18),b=r(3,9);return{q:`${n} had ${a} ${t}. ${n} gave away ${b}. How many are left?`,a:a-b}},
+ 2:()=>{const k=r(0,2);if(k===2){const a=r(11,30),b=r(11,30),c=r(11,30);return{q:`${a} + ${b} + ${c} = ?`,a:a+b+c}}if(k===1){const a=r(12,59),b=r(1,4)*10;return{q:`${a} + ${b} = ?`,a:a+b}}const a=r(12,58),b=r(11,Math.min(99-a,49));return{q:`${a} + ${b} = ?`,a:a+b}},
+ 3:()=>{const k=r(0,2);const a=r(31,99);if(k===0){const b=r(1,Math.floor(a/10)-1)*10;return{q:`${a} − ${b} = ?`,a:a-b}}const b=r(11,a-5);if(k===1)return{q:`${a} − ${b} = ?`,a:a-b};const n=pick(names),t=pick(things);return{q:`${n} had ${a} ${t} and used ${b}. How many are left?`,a:a-b}},
+ 4:()=>{const n=pick(names),m=pick(names.filter(x=>x!==n)),t=pick(things),k=r(0,3);
+  if(k===0){const a=r(5,30),b=r(5,30);return{q:`Some ${t} were in a box. ${n} put in ${b} more. Now there are ${a+b}. How many were there at first?`,a:a}}
+  if(k===1){const a=r(30,80),b=r(5,25);return{q:`${n} has ${a} ${t}. ${m} has ${b} fewer. How many ${t} does ${m} have?`,a:a-b}}
+  if(k===2){const a=r(15,45),b=r(5,40);return{q:`${n} has ${a} ${t}. ${m} has ${a+b}. How many more ${t} does ${m} have?`,a:b}}
+  const a=r(40,70),b=r(10,25),c=r(5,20);return{q:`There were ${a} ${t}. ${b} were sold. Then ${c} more came. How many ${t} now?`,a:a-b+c}},
+ 5:()=>{const k=r(0,2);if(k===0){const n=r(5,30);return{q:`Is ${n} even or odd?${dots(n)}`,a:n%2?"odd":"even",ch:["even","odd"]}}if(k===1){const x=r(2,5),y=r(2,5);return{q:`${x} rows with ${y} in each row. How many in all?${arr(x,y)}`,a:x*y}}const g=r(2,5),e=r(2,5);return{q:`${g*e} ${pick(things)} go into ${g} equal groups. How many in each group?`,a:e}},
+ 6:()=>{if(Math.random()<.5){const keys=["h","q","d","n","p"];let set=[];const cnt=r(3,6);for(let i=0;i<cnt;i++)set.push(pick(keys));set.sort((a,b)=>COINS[b][0]-COINS[a][0]);let tot=set.reduce((s,k)=>s+COINS[k][0],0);if(tot>100){set=set.slice(1);tot=set.reduce((s,k)=>s+COINS[k][0],0)}
+   const cs=set.map(k=>{const c=COINS[k];return`<span class="coin" title="${c[1]}" style="width:${c[3]+8}px;height:${c[3]+8}px;background:${c[2]};color:#1b2233">${c[0]}¢</span>`}).join("");
+   return{q:`How many cents?<div class="coins">${cs}</div>`,a:tot,money:1}}
+  const h=r(1,12),m=r(0,11)*5,k=r(0,2);
+  if(k<2)return{q:`What time is it?${clock(h,m)}`,a:h+":"+pad(m),time:1};
+  const mm=pick([15,30,45]),txt=mm===15?`quarter past ${h}`:mm===30?`half past ${h}`:`quarter to ${h}`;const hh=mm===45?(h===1?12:h-1):h;return{q:`Write ${txt} as a time.`,a:hh+":"+mm,time:1}}
+};
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{const v=localStorage.getItem(k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+const fresh=()=>({pts:0,learn:{},und:{},best:{},big:0});
+let st=Object.assign(fresh(),store.get("mta-state",{}));
+const save=()=>store.set("mta-state",st);
+const K=id=>`var(--c${id})`;
+const LV=[[0,"Starter"],[60,"Explorer"],[150,"Math Star"],[300,"Super Star"],[500,"Math Champ"]];
+function drawPts(add){const lv=LV.filter(l=>st.pts>=l[0]).pop()[1];$("lvl").textContent=lv;$("pill").textContent="★ "+st.pts;
+ if(add){const s=document.createElement("span");s.className="pop";s.textContent="+"+add;$("pill").appendChild(s);setTimeout(()=>s.remove(),1000)}}
+const lvOf=p=>LV.filter(l=>p>=l[0]).pop()[1];
+function award(n){const before=lvOf(st.pts);st.pts+=n;save();drawPts(n);const p=$("pill");p.classList.remove("bump");void p.offsetWidth;p.classList.add("bump");
+ const after=lvOf(st.pts);if(after!==before){const o=document.createElement("div");o.className="lvup";o.innerHTML=`<div>${sunny("happy")}<b>Level up!</b>You are now a <strong>${after}</strong></div>`;document.body.appendChild(o);confetti(70);setTimeout(()=>o.remove(),2700)}}
+function sunny(m){const mouth=m==="oops"?'<ellipse cx="0" cy="16" rx="7" ry="9" fill="#3a2410"/>':m==="happy"?'<path d="M-20 8 Q0 34 20 8Z" fill="#3a2410"/>':'<path d="M-16 12 Q0 26 16 12" stroke="#3a2410" stroke-width="5" fill="none" stroke-linecap="round"/>';
+ let r="";for(let i=0;i<12;i++)r+=`<path d="M-8 -54 L0 -76 L8 -54Z" transform="rotate(${i*30})"/>`;
+ return `<svg viewBox="-80 -80 160 160" aria-hidden="true"><g fill="#ffc93c">${r}</g><circle r="46" fill="#ffe14d" stroke="#ffb000" stroke-width="6"/>${m==="happy"?'<path d="M-22 -6 Q-15 -16 -8 -6M8 -6 Q15 -16 22 -6" stroke="#3a2410" stroke-width="5" fill="none" stroke-linecap="round"/>':'<circle cx="-15" cy="-6" r="5" fill="#3a2410"/><circle cx="15" cy="-6" r="5" fill="#3a2410"/>'}${mouth}<circle cx="-28" cy="10" r="7" fill="#ff8c69" opacity=".7"/><circle cx="28" cy="10" r="7" fill="#ff8c69" opacity=".7"/></svg>`}
+const CHEER=["Yes! You rock!","Super! +10","Wow, smart!","High five!","Awesome job!","You got it!"];
+/* learn cards: [title, text, example html] */
+const L={
+1:[["Doubles","Same number twice. Learn them by heart.","6 + 6 = 12, 7 + 7 = 14, 8 + 8 = 16"],["Near doubles","One number is 1 more. Use the double, then add 1.","6 + 7 → 6 + 6 = 12 → 13"],["Make a 10","Move some over to make 10, then add the rest.","8 + 5 → 8 + 2 = 10 → 10 + 3 = 13"],["Think addition to subtract","Ask: what plus the small number makes the big one?","14 − 6 → 6 + 8 = 14 → 8"],["Make a 10 to subtract","Take away to get to 10 first, then take the rest.","13 − 5 → 13 − 3 = 10 → 10 − 2 = 8"]],
+2:[["Tens and ones","34 is 3 tens and 4 ones. Add tens with tens, ones with ones.","34 + 25 → 3+2 = 5 tens, 4+5 = 9 ones → 59"],["Hundred chart","Going down one row adds 10.","47 + 30 → 57, 67, 77"],["Open number line","Jump by tens, then by ones.","38 + 46 → 38 + 40 = 78 → 78 + 6 = 84"],["Make a friendly number","Give 1 to the other number to make a ten.","29 + 33 → 30 + 32 = 62"],["Trade 10 ones","If the ones make 10 or more, trade 10 ones for 1 ten.","38 + 46 → 7 tens + 14 ones = 8 tens 4 ones = 84"],["Add three numbers","Look for pairs that are easy, add those first.","15 + 22 + 31 → 15 + 31 = 46 → 46 + 22 = 68"]],
+3:[["Hundred chart","Going up one row takes away 10.","72 − 30 → 62, 52, 42"],["Count back","Take away the tens, then the ones.","68 − 25 → 68 − 20 = 48 → 48 − 5 = 43"],["Add up","Start at the small number and jump up to the big one.","60 − 34 → 34 to 40 is 6, 40 to 60 is 20 → 26"],["Trade 1 ten","Not enough ones? Break a ten into 10 ones.","53 − 27 → 4 tens 13 ones − 2 tens 7 ones = 26"],["Friendly number","Take away a bit too much, then give it back.","81 − 49 → 81 − 50 = 31 → 31 + 1 = 32"]],
+4:[["Find the clue words","In all, altogether, total → add. Left, fewer, how many more → subtract.","“How many are left?” → subtract"],["Draw a bar","Whole on top, parts below. Missing the whole? Add. Missing a part? Subtract.","Whole 15 = part 8 + part ? → 15 − 8 = 7"],["Missing start","Some, then 8 more came, now 15. Work back.","? + 8 = 15 → 15 − 8 = 7"],["Compare","How many more or fewer: subtract the small from the big.","Ben 52, Ana 36 → 52 − 36 = 16 more"],["Two steps","Do the first part, then use that answer for the second.","50 − 18 = 32 → 32 + 12 = 44"]],
+5:[["Even numbers","Make pairs. No one left over means even. They end in 0, 2, 4, 6, 8.","14 → 7 pairs → even"],["Odd numbers","One left over means odd. They end in 1, 3, 5, 7, 9.","17 → 8 pairs and 1 left → odd"],["Even = double","Every even number is a double.","14 = 7 + 7, 20 = 10 + 10"],["Arrays","Rows and columns. Add the same number again and again.","3 rows of 4 → 4 + 4 + 4 = 12"],["Equal groups","Share so every group gets the same.","15 into 3 groups → 5 in each"]],
+6:[["Know your coins","Penny 1¢, nickel 5¢, dime 10¢, quarter 25¢, half-dollar 50¢.","COINS"],["Count biggest first","Start with the biggest coin and count on.","25 → 35 → 45 → 50 → 51 → 52 → 53¢"],["Two ways to write","Cents sign or dollar sign with a dot.","25¢ = $0.25, 75¢ = $0.75"],["Read the clock","Short hand: the hour it just passed. Long hand: count by 5s from 12.","CLOCK"],["Quarter and half","Quarter past = :15, half past = :30, quarter to = 15 minutes before the next hour.","Quarter to 7 = 6:45"],["a.m. and p.m.","a.m. is morning. p.m. is afternoon and night.","Breakfast 7:15 a.m., bedtime 8:00 p.m."]]
+};
+function exHtml(e){if(e==="COINS")return `<div class="coins">${["p","n","d","q","h"].map(k=>coin(k)).join("")}</div>`;if(e==="CLOCK")return `${clock(4,35)}<div style="text-align:center">4:35</div>`;return e}
+function coin(k){const c=COINS[k];return `<span class="coin" title="${c[1]}" style="width:${c[3]+10}px;height:${c[3]+10}px;background:${c[2]}">${c[0]}¢</span>`}
+
+const K2={1:"#ffb000",2:"#9bd94f",3:"#ff7a3d",4:"#ffcf33",5:"#ffb347",6:"#2e9e44",7:"#ff8c42"};
+function tenFrame(a,b){const W=34,frames=Math.ceil(Math.max(a+b,1)/10),cols=["#ff7b00","#2eaa4a"];let o="";for(let f=0;f<frames;f++){const x0=f*(5*W+16);o+=`<rect x="${x0+1}" y="1" width="${5*W}" height="${2*W}" rx="6" fill="#fff" stroke="#7a5a3a" stroke-width="2"/>`;for(let i=0;i<10;i++){const n=f*10+i,cx=x0+1+(i%5)*W+W/2,cy=1+Math.floor(i/5)*W+W/2;o+=`<rect x="${cx-W/2}" y="${cy-W/2}" width="${W}" height="${W}" fill="none" stroke="#e0c9a8"/>`;if(n<a+b)o+=`<circle cx="${cx}" cy="${cy}" r="12" fill="${n<a?cols[0]:cols[1]}"/>`}}
+ const w=frames*(5*W+16)-14;return `<svg class="pic" viewBox="0 0 ${w} ${2*W+4}" role="img" aria-label="ten frame with ${a} and ${b}">${o}</svg>`}
+function blocks(n){const t=Math.floor(n/10),u=n%10;let o="";for(let i=0;i<t;i++){o+=`<rect x="${i*18}" y="0" width="14" height="140" rx="3" fill="#ff9a1f" stroke="#c55f00"/>`;for(let j=1;j<10;j++)o+=`<line x1="${i*18}" x2="${i*18+14}" y1="${j*14}" y2="${j*14}" stroke="#c55f00"/>`}
+ const x0=t*18+12;for(let i=0;i<u;i++)o+=`<rect x="${x0+(i%3)*18}" y="${140-14-Math.floor(i/3)*18}" width="14" height="14" rx="3" fill="#2eaa4a" stroke="#1a7a32"/>`;const w=Math.max(x0+3*18,60);
+ return `<svg class="pic" viewBox="-2 -2 ${w+4} 146" style="max-width:${Math.min(330,w*1.6)}px" role="img" aria-label="${t} tens and ${u} ones">${o}</svg>`}
+function bar(whole,parts,cols){const W=300;let x=0,o=`<rect x="0" y="0" width="${W}" height="40" rx="8" fill="#ffcf33"/><text x="${W/2}" y="27" text-anchor="middle" font-weight="800" font-size="20" fill="#3a2410">${whole}</text>`;const tot=parts.reduce((s,p)=>s+(typeof p[0]==="number"?p[0]:0),0)||1;
+ parts.forEach((p,i)=>{const w=p[1]*W;o+=`<rect x="${x}" y="48" width="${w-4}" height="40" rx="8" fill="${["#ff7b00","#2eaa4a","#e63946"][i]}"/><text x="${x+w/2-2}" y="75" text-anchor="middle" font-weight="800" font-size="20" fill="#fff">${p[0]}</text>`;x+=w});
+ return `<svg class="pic" viewBox="0 0 ${W} 90" role="img" aria-label="bar diagram">${o}</svg>`}
+function pairs(n,show=true){let o="";const p=Math.ceil(n/2);for(let i=0;i<n;i++){const c=i%p,r=Math.floor(i/p);const lone=show&&n%2&&i===n-1;o+=`<circle cx="${14+c*26}" cy="${14+r*28}" r="10" fill="${lone?"#e63946":["#ff7b00","#2eaa4a"][r]}"/>`}
+ return `<svg class="pic" viewBox="0 0 ${p*26+4} 58" style="max-width:${Math.min(330,p*26*1.4)}px" role="img" aria-label="${n} dots">${o}</svg>`}
+function dots(n){let o="";for(let i=0;i<n;i++)o+=`<circle cx="${14+(i%10)*26}" cy="${14+Math.floor(i/10)*26}" r="10" fill="${["#ff7b00","#2eaa4a","#e63946","#f29e00"][i%4]}"/>`;const c=Math.min(n,10);return `<svg class="pic" viewBox="0 0 ${c*26+4} ${Math.ceil(n/10)*26+4}" style="max-width:${c*26*1.3}px" role="img" aria-label="${n} dots">${o}</svg>`}
+function arr(rw,cl){let o="";for(let i=0;i<rw;i++)for(let j=0;j<cl;j++)o+=`<circle cx="${16+j*30}" cy="${16+i*30}" r="11" fill="${["#ff7b00","#2eaa4a","#e63946","#f29e00","#5fa818"][i%5]}"/>`;return `<svg class="pic" viewBox="0 0 ${cl*30+4} ${rw*30+4}" style="max-width:${cl*30*1.4}px" role="img" aria-label="${rw} rows of ${cl}">${o}</svg>`}
+function groups(g,e){let o="";for(let k=0;k<g;k++){const x0=k*96;o+=`<rect x="${x0}" y="0" width="88" height="70" rx="22" fill="#fff" stroke="#ff9a1f" stroke-width="3"/>`;for(let i=0;i<e;i++)o+=`<circle cx="${x0+20+(i%3)*24}" cy="${20+Math.floor(i/3)*28}" r="9" fill="#e63946"/>`}return `<svg class="pic" viewBox="-2 -2 ${g*96} 74" role="img" aria-label="${g} groups of ${e}">${o}</svg>`}
+const PIC={1:{0:()=>tenFrame(6,6),1:()=>tenFrame(6,7),2:()=>tenFrame(8,5)},2:{0:()=>blocks(34)+blocks(25),1:()=>blocks(47)},3:{3:()=>blocks(53)},
+ 4:{1:()=>bar(15,[[8,.53],["?",.47]]),3:()=>bar("52 Ben",[[36,.69],["? more",.31]])},5:{0:()=>pairs(14),1:()=>pairs(17),2:()=>pairs(14),3:()=>arr(3,4),4:()=>groups(3,5)}};
+/* toys */
+const toy={1:{a:8,b:5},2:{n:47},3:{n:53,t:27},5:{n:13},6:{c:[],price:45,h:3,m:15}};
+function toyHtml(){const t=toy[ch];if(!t)return"";
+ if(ch===1)return `<div class="play"><h3>Play: make a 10</h3><p>Change the numbers and watch the ten frames fill up.</p>
+  <div class="ctrls"><button data-t="a-">−</button><b>${t.a}</b><button data-t="a+">+</button><span class="big">+</span><button data-t="b-">−</button><b>${t.b}</b><button data-t="b+">+</button><span class="big">= ${t.a+t.b}</span></div>${tenFrame(t.a,t.b)}
+  <p>${t.a+t.b>10?`${t.a} + ${10-t.a} = 10, then ${t.a+t.b-10} more makes ${t.a+t.b}.`:t.a+t.b===10?"Exactly 10!":"Less than 10."}</p></div>`;
+ if(ch===2)return `<div class="play"><h3>Play: build a number</h3><p>Slide to build any number with tens (orange) and ones (green).</p>
+  <input type="range" min="10" max="99" value="${t.n}" data-t="n" aria-label="number"><div class="big">${t.n} = ${Math.floor(t.n/10)} tens and ${t.n%10} ones</div>${blocks(t.n)}
+  <div class="ctrls"><button data-t="p10">+10</button><button data-t="p1">+1</button><button data-t="m10">−10</button><button data-t="m1">−1</button></div></div>`;
+ if(ch===3){const d=t.n-t.t;return `<div class="play"><h3>Play: take away</h3><p>Pick how many to take away. Watch it trade a ten when ones run out.</p>
+  <div class="ctrls"><span class="big">${t.n} − ${t.t} = ${d}</span></div><input type="range" min="1" max="${t.n-1}" value="${t.t}" data-t="t" aria-label="take away">${blocks(t.n)}<p>${t.t%10>t.n%10?`Only ${t.n%10} ones, so trade 1 ten for 10 ones: ${Math.floor(t.n/10)-1} tens and ${t.n%10+10} ones.`:"Enough ones, no trade needed."} Left: ${d}</p>${blocks(d)}</div>`}
+ if(ch===5)return `<div class="play"><h3>Play: even or odd?</h3><p>Pick a number. Make pairs. A red dot left over means odd.</p>
+  <div class="ctrls"><button data-t="n-">−</button><span class="big">${t.n}</span><button data-t="n+">+</button><span class="big" style="color:${t.n%2?"#e63946":"#2eaa4a"}">${t.n%2?"odd":"even"}</span></div>${pairs(t.n)}${t.n%2?"":`<p>${t.n} = ${t.n/2} + ${t.n/2}</p>`}</div>`;
+ if(ch===6){const sum=t.c.reduce((s,k)=>s+COINS[k][0],0);return `<div class="play"><h3>Play: coin shop</h3><p>The toy costs <b>${t.price}¢</b>. Tap coins to pay exactly.</p>
+  <div class="ctrls">${["h","q","d","n","p"].map(k=>{const c=COINS[k];return `<button class="shopc" data-coin="${k}" style="width:${c[3]+16}px;height:${c[3]+16}px;min-height:0;background:${c[2]}" aria-label="${c[1]}">${c[0]}¢</button>`}).join("")}<button data-t="clear">Clear</button></div>
+  <div class="coins">${t.c.map(coin).join("")}</div><div class="big">${sum}¢ ${sum===t.price?"✓ Paid!":sum>t.price?"too much":""}</div>
+  <h3 style="margin-top:16px">Play: move the clock</h3><div class="ctrls"><button data-t="mm">−5 min</button><button data-t="mp">+5 min</button><span class="big">${t.h}:${pad(t.m)}</span></div>${clock(t.h,t.m)}
+  <p>${t.m===0?`${t.h} o'clock`:t.m===15?`quarter past ${t.h}`:t.m===30?`half past ${t.h}`:t.m===45?`quarter to ${t.h%12+1}`:`${t.m} minutes after ${t.h}`}</p></div>`}
+ return ""}
+function toyAct(d,v){const t=toy[ch];const cl=(x,a,b)=>Math.max(a,Math.min(b,x));
+ if(ch===1){if(d==="a+")t.a=cl(t.a+1,0,10);if(d==="a-")t.a=cl(t.a-1,0,10);if(d==="b+")t.b=cl(t.b+1,0,10);if(d==="b-")t.b=cl(t.b-1,0,10)}
+ if(ch===2){if(d==="n")t.n=+v;const m={p10:10,p1:1,m10:-10,m1:-1};if(m[d])t.n=cl(t.n+m[d],10,99)}
+ if(ch===3&&d==="t")t.t=+v;
+ if(ch===5){if(d==="n+")t.n=cl(t.n+1,2,30);if(d==="n-")t.n=cl(t.n-1,2,30)}
+ if(ch===6){if(d==="clear"){t.c=[];t.price=pick([30,45,52,66,75,81,90])}
+  if(d==="mp"){t.m+=5;if(t.m===60){t.m=0;t.h=t.h%12+1}}if(d==="mm"){t.m-=5;if(t.m<0){t.m=55;t.h=t.h===1?12:t.h-1}}}
+ const old=$("v-ch").querySelector(".play");if(old){const tmp=document.createElement("div");tmp.innerHTML=toyHtml();old.replaceWith(tmp.firstElementChild);const f=$("v-ch").querySelector(`[data-t="${d}"]`);f&&f.focus({preventScroll:true})}}
+function confetti(n=26){const cols=["#ffcf33","#ff7b00","#2eaa4a","#e63946","#8fd14f","#ff9a1f"];for(let i=0;i<n;i++){const e=document.createElement("i");e.className="conf";e.style.left=Math.random()*100+"vw";e.style.background=cols[i%6];e.style.setProperty("--dx",(Math.random()*120-60)+"px");e.style.animationDelay=Math.random()*.3+"s";document.body.appendChild(e);setTimeout(()=>e.remove(),1900)}}
+/* tiles */
+function drawTiles(){$("tiles").innerHTML=T.map(t=>{const id=t.id,u=t.p.filter((_,i)=>st.und[id+"-"+i]).length,b=st.best[id]||0,tr=b>=4;
+ return `<button class="tile" style="--d:${id*.07}s;--k:${K(id)};--k2:${K2[id]}" data-ch="${id}"><span class="art" aria-hidden="true">${ART[id]}</span>${tr?'<span class="tro" aria-label="trophy">🏆</span>':""}<span class="num">${id}</span><span class="nm">${t.name}</span>
+ <span class="dots"><span class="${st.learn[id]?"y":""}">Learn</span><span class="${u>=4?"y":""}">Understand ${u}/6</span><span class="${tr?"y":""}">Quiz ${b}/5</span></span></button>`}).join("")+
+ `<button class="tile big" style="--k:${K(7)};--k2:${K2[7]}" data-big="1"><span class="num">★</span><span><span class="nm">Big Test</span><br>All 6 chapters mixed, 12 questions. Best: ${st.big}/12</span></button>`}
+$("tiles").addEventListener("click",e=>{const b=e.target.closest(".tile");if(!b)return;b.dataset.big?go("big-test"):go("ch-"+b.dataset.ch)});
+const ART={1:`<svg viewBox="0 0 120 80"><rect x="4" y="10" width="112" height="46" rx="8" fill="#fff9"/>${[0,1,2,3,4,5,6,7].map(i=>`<circle cx="${16+(i%5)*22}" cy="${22+Math.floor(i/5)*22}" r="8" fill="#fff"/>`).join("")}</svg>`,
+2:`<svg viewBox="0 0 120 100">${[0,1,2,3].map(i=>`<rect x="${10+i*16}" y="10" width="12" height="80" rx="3" fill="#fffb"/>`).join("")}${[0,1,2].map(i=>`<rect x="${80+(i%2)*16}" y="${76-Math.floor(i/2)*16}" width="12" height="12" rx="2" fill="#fff"/>`).join("")}</svg>`,
+3:`<svg viewBox="0 0 120 100">${[0,1,2,3,4].map(i=>`<rect x="${10+i*16}" y="10" width="12" height="80" rx="3" fill="${i===4?"#fff5":"#fffb"}"/>`).join("")}<path d="M88 20 L112 44 M112 20 L88 44" stroke="#fff" stroke-width="8" stroke-linecap="round"/></svg>`,
+4:`<svg viewBox="0 0 120 100"><rect x="8" y="14" width="104" height="26" rx="6" fill="#fffb"/><rect x="8" y="48" width="60" height="26" rx="6" fill="#fff"/><rect x="72" y="48" width="40" height="26" rx="6" fill="#fff8"/><text x="92" y="68" text-anchor="middle" font-size="22" font-weight="800" fill="#f29e00">?</text></svg>`,
+5:`<svg viewBox="0 0 120 100">${[0,1,2].map(r=>[0,1,2,3].map(c=>`<circle cx="${20+c*26}" cy="${20+r*28}" r="10" fill="#fff"/>`).join("")).join("")}</svg>`,
+6:`<svg viewBox="0 0 120 100"><circle cx="40" cy="60" r="28" fill="#fff" stroke="#fffb" stroke-width="5"/><line x1="40" y1="60" x2="40" y2="40" stroke="#5fa818" stroke-width="5" stroke-linecap="round"/><line x1="40" y1="60" x2="54" y2="66" stroke="#5fa818" stroke-width="5" stroke-linecap="round"/><circle cx="92" cy="40" r="20" fill="#ffe14d" stroke="#fff" stroke-width="3"/><text x="92" y="47" text-anchor="middle" font-size="18" font-weight="800" fill="#7a5a3a">25¢</text></svg>`,
+7:""};
+/* chapter */
+let ch=1,step="learn",quiz=null;
+function drawCh(){const t=T.find(x=>x.id===ch);const v=$("v-ch");v.style.setProperty("--k",K(ch));v.style.setProperty("--k2",K2[ch]);
+ const u=t.p.filter((_,i)=>st.und[ch+"-"+i]).length;
+ let h=`<div class="chead"><div><span>Chapter ${ch}</span><h2>${t.name}</h2></div><button class="back" data-act="home">All chapters</button></div>
+ <div class="steps">${[["learn","1. Learn",st.learn[ch]?"done ✓":"read first"],["understand","2. Understand",u+" of 6"],["practice","3. Practice","best "+(st.best[ch]||0)+"/5"]].map(s=>`<button data-step="${s[0]}" ${s[0]===step?'aria-current="step"':""}>${s[1]}<small>${s[2]}</small></button>`).join("")}</div>`;
+ if(step==="learn"){h+=toyHtml()+`<div class="cards">${L[ch].map((c,i)=>`<div class="lc"><h3>${c[0]}</h3><p>${c[1]}</p><div class="ex">${exHtml(c[2])}${PIC[ch]&&PIC[ch][i]?PIC[ch][i]():""}</div></div>`).join("")}</div>
+  <div class="next"><button class="go" data-act="learned">I learned it! ${st.learn[ch]?"":"+10 ★"} → Understand</button></div>`}
+ else if(step==="understand"){h+=`<p class="note">Try each one on paper first. Then tap Show answer. Got it right? Tap Yes for +5 points.</p>`+t.p.map((p,i)=>{const k=ch+"-"+i,ok=st.und[k];
+  return `<div class="uq"><div class="q">${i+1}. ${p[0]}</div><div class="a" ${ok||openA.has(k)?"":"hidden"}>${p[1]}</div><div class="row">${ok?'<span class="ok">✓ Got it</span>':openA.has(k)?`<span>Did you get it?</span><button class="go" data-yes="${i}">Yes +5</button><button data-no="${i}">Not yet</button>`:`<button data-show="${i}">Show answer</button>`}</div></div>`}).join("")+
+  `<div class="next"><button class="go" data-step="practice">Next: Practice quiz →</button></div>`}
+ else{h+=quizHtml()}
+ v.innerHTML=h;if(step==="practice")afterQuiz()}
+const openA=new Set();
+$("v-ch").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const d=b.dataset;
+ if(d.t){toyAct(d.t);return}
+ if(d.coin){const t=toy[6];if(t.c.reduce((s,k)=>s+COINS[k][0],0)<t.price){t.c.push(d.coin);t.c.sort((a,b)=>COINS[b][0]-COINS[a][0])}toyAct("coin");if(t.c.reduce((s,k)=>s+COINS[k][0],0)===t.price)confetti();return}
+ if(d.act==="home")return go("home");
+ if(d.act==="learned"){if(!st.learn[ch]){st.learn[ch]=1;award(10)}step="understand";drawCh();$("main").scrollTop=0;return}
+ if(d.step){step=d.step;if(step==="practice")quiz=mkQuiz([ch],5);drawCh();$("main").scrollTop=0;return}
+ if(d.show){openA.add(ch+"-"+d.show);drawCh();return}
+ if(d.yes){const k=ch+"-"+d.yes;if(!st.und[k]){st.und[k]=1;award(5)}drawCh();return}
+ if(d.no){openA.delete(ch+"-"+d.no);drawCh();return}
+ quizClick(b)});
+$("v-ch").addEventListener("input",e=>{const el=e.target;if(el.dataset&&el.dataset.t){toyAct(el.dataset.t,el.value)}});
+/* quiz engine shared by chapter practice and big test */
+function mkQuiz(ids,n){const qs=[];for(let i=0;i<n;i++)qs.push(G[ids[i%ids.length]]());if(ids.length>1)qs.sort(()=>Math.random()-.5);return{qs,i:0,score:0,ans:false,ids,n,end:false}}
+function quizHtml(){const q=quiz;if(q.end){const big=q.ids.length>1,good=q.score>=Math.ceil(q.n*.8);
+  return `<div class="qbox done"><div class="big">${q.score} / ${q.n}</div><span class="mascot jump" style="display:inline-block;width:110px;height:110px">${sunny(good?"happy":"calm")}</span><h3>${good?"Great job! 🏆":"Nice try! Practice makes it stick."}</h3><p>You earned ${q.score*10} points.</p>
+  <div class="row" style="justify-content:center"><button class="go" data-qact="again">Play again</button>${big?"":(ch<6?`<button data-act="nextch">Next chapter →</button>`:`<button data-qact="tobig">Big Test →</button>`)}</div></div>`}
+ const x=q.qs[q.i];return `<div class="qbox" aria-live="polite"><div class="buddy"><span class="mascot ${q.anim||""}">${sunny(q.mood||"calm")}</span><span class="bubble">${q.say||(q.i===0?"Hi! I'm Sunny. You can do it!":"Read it twice, then type.")}</span></div><div class="qtop"><span>Question ${q.i+1} of ${q.n}</span><span>Right ${q.score}</span></div>
+ <div class="qtext">${x.q}</div>${x.ch?`<div class="row">${x.ch.map(c=>`<button data-c="${c}" ${q.ans?"disabled":""}>${c}</button>`).join("")}</div>`:
+ `<form class="row" data-form="1"><input class="ans" autocomplete="off" inputmode="${x.time?"text":"numeric"}" aria-label="Your answer" ${q.ans?"disabled":""}><button class="go" type="submit">Check</button></form>`}
+ <div class="fb ${q.fb?q.fb[0]:""}">${q.fb?q.fb[1]:""}</div>${q.ans?`<div class="row"><button class="go" data-qact="next">Next →</button></div>`:""}</div>`}
+function where(){return $("v-big").classList.contains("on")?$("v-big"):$("v-ch")}
+function redrawQuiz(){const box=where().querySelector(".qbox");if(!box)return;const tmp=document.createElement("div");tmp.innerHTML=quizHtml();box.replaceWith(tmp.firstElementChild);afterQuiz()}
+function afterQuiz(){const box=where().querySelector(".qbox");if(!box)return;const f=box.querySelector("form");
+ if(f){f.addEventListener("submit",e=>{e.preventDefault();check(f.querySelector("input").value)});if(!quiz.ans)f.querySelector("input").focus({preventScroll:true})}
+ const nx=box.querySelector('[data-qact="next"]');nx&&nx.focus({preventScroll:true})}
+function norm(v){return String(v).toLowerCase().replace(/[¢c$\s]/g,"").replace(/^0+(?=\d)/,"")}
+function check(v){const q=quiz;if(q.ans||String(v).trim()==="")return;const x=q.qs[q.i];q.ans=true;const ok=norm(v)===norm(x.a);
+ q.anim=ok?"jump":"shake";q.mood=ok?"happy":"oops";q.say=ok?pick(CHEER):"Oops! Let's look at the answer.";if(ok){q.score++;award(10);confetti(18)}q.fb=ok?["ok","Yes! +10 ★"]:["no","Not quite. The answer is "+x.a+(x.money?"¢":"")];redrawQuiz()}
+function quizClick(b){const d=b.dataset;if(d.c!==undefined)return check(d.c);
+ if(d.qact==="next"){const q=quiz;q.fb=null;q.ans=false;q.anim=q.say=q.mood="";if(q.i<q.n-1)q.i++;else{q.end=true;
+   if(q.ids.length>1)st.big=Math.max(st.big,q.score);else st.best[ch]=Math.max(st.best[ch]||0,q.score);save();if(q.score>=Math.ceil(q.n*.8))confetti(60)}
+  where()===$("v-ch")?drawCh():drawBig();return}
+ if(d.qact==="again"){quiz=mkQuiz(quiz.ids,quiz.n);where()===$("v-ch")?drawCh():drawBig();return}
+ if(d.qact==="tobig")return go("big-test");
+ if(d.act==="nextch"){step="learn";go("ch-"+(ch+1))}}
+function drawBig(){$("v-big").innerHTML=`<div class="chead"><div><span>All chapters</span><h2>Big Test</h2></div><span>Best ${st.big} / 12</span></div>
+ <p class="note">12 mixed questions, like the real test. Use scratch paper. Type the answer and press Check.</p>`+quizHtml();afterQuiz()}
+$("v-big").addEventListener("click",e=>{const b=e.target.closest("button");b&&quizClick(b)});
+/* routing */
+function go(v,push=true){let m=/^ch-([1-6])$/.exec(v);const name=m?"ch":v==="big-test"?"big":v==="tips"?"tips":"home";
+ if(m){const n=+m[1];if(n!==ch||!$("v-ch").innerHTML){ch=n;step="learn"}openA.clear();drawCh()}
+ if(name==="big"){if(!quiz||quiz.ids.length<6||quiz.end)quiz=mkQuiz([1,2,3,4,5,6],12);drawBig()}
+ if(name==="home")drawTiles();
+ for(const s of ["home","ch","big","tips"])$("v-"+s).classList.toggle("on",s===name);
+ for(const b of $("tabs").children){const on=(b.dataset.v==="home"&&(name==="home"||name==="ch"))||(b.dataset.v==="big-test"&&name==="big")||(b.dataset.v==="tips"&&name==="tips");on?b.setAttribute("aria-current","page"):b.removeAttribute("aria-current")}
+ $("main").scrollTop=0;const h=m?v:name==="big"?"big-test":name;if(push&&location.hash!=="#"+h){try{history.replaceState(null,"","#"+h)}catch(e){}}}
+$("tabs").addEventListener("click",e=>{const b=e.target.closest("button");b&&go(b.dataset.v)});
+addEventListener("hashchange",()=>go(location.hash.slice(1),false));
+$("reset").addEventListener("click",()=>{if($("rmsg").textContent){st=fresh();save();drawPts();$("rmsg").textContent="Points reset.";return}$("rmsg").textContent="Tap again to clear all points and trophies."});
+drawPts();go(location.hash.slice(1)||"home",false);
+try{if("serviceWorker" in navigator&&location.protocol==="https:"&&!location.hostname.endsWith("claude.ai")&&!location.hostname.includes("claudeusercontent"))navigator.serviceWorker.register("sw.js").catch(()=>{})}catch(e){}
+}
+</script>
+</body>
+</html>
